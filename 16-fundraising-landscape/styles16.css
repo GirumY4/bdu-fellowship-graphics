@@ -1,0 +1,337 @@
+/* =========================================================
+   POSTER 16 — FUNDRAISING · LANDSCAPE (1600 x 900)
+   For BDU Students Fellowship. No verse / footer / hairline frame;
+   logo inline beside the campaign tag. Two-column spread.
+   All rules scoped to .poster--wide. Touches nothing global.
+   ========================================================= */
+
+.poster--wide {
+  color: var(--color-white);
+  background: var(--color-primary-deep);
+}
+.poster--wide::before {
+  background: none;
+  opacity: 0;
+} /* drop global glows  */
+.poster--wide::after {
+  content: none;
+} /* no hairline frame  */
+
+/* ----- Backdrop ----- */
+.poster--wide__bg {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(
+      40% 60% at 10% 18%,
+      rgb(255 255 255 / 8%) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 70% at 90% 82%,
+      rgb(251 191 36 / 16%) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      40% 50% at 92% 8%,
+      rgb(37 99 235 / 14%) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      120deg,
+      #2a1470 0%,
+      var(--color-primary) 55%,
+      var(--color-primary-deep) 100%
+    );
+}
+.poster--wide__motif {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.07;
+  background: #fff;
+  -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><path d='M32 2 L62 32 L32 62 L2 32 Z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-opacity='0.9'/><path d='M32 18 L46 32 L32 46 L18 32 Z' fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-opacity='0.6'/></svg>");
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><path d='M32 2 L62 32 L32 62 L2 32 Z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-opacity='0.9'/><path d='M32 18 L46 32 L32 46 L18 32 Z' fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-opacity='0.6'/></svg>");
+  -webkit-mask-size: 120px 120px;
+  mask-size: 120px 120px;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.poster--wide__vignette {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(
+    120% 120% at 50% 50%,
+    transparent 58%,
+    rgb(0 0 0 / 38%) 100%
+  );
+}
+
+/* ----- Two-column content ----- */
+.poster--wide__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  gap: 56px;
+  align-items: stretch;
+  height: 100%;
+  padding: 64px 72px;
+}
+.poster--wide__left {
+  flex: 1.05;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.poster--wide__right {
+  flex: 0.95;
+  display: flex;
+  align-items: center;
+}
+
+/* Inline logo beside the campaign tag (small, like a letter) */
+.poster--wide__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+}
+.poster--wide__tag img {
+  width: 30px;
+  height: auto;
+  display: inline-block;
+  filter: brightness(0) invert(1) drop-shadow(0 0 2px rgb(251 191 36 / 60%));
+}
+
+/* Fellowship emphasis */
+.poster--wide__eyebrow {
+  margin: 22px 0 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+}
+
+.poster--wide__title {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: 96px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.84;
+  text-transform: uppercase;
+  text-shadow: 0 8px 26px rgb(0 0 0 / 45%);
+}
+.poster--wide__title span {
+  color: var(--color-gold);
+}
+.poster--wide__subhead {
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgb(255 255 255 / 92%);
+  text-transform: uppercase;
+}
+
+/* Donation mechanics */
+.poster--wide__give {
+  margin-top: 30px;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.poster--wide__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.wide-account {
+  display: grid;
+  gap: 2px;
+  padding: 10px 22px;
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 10px 26px rgb(0 0 0 / 30%);
+}
+.wide-account__label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+.wide-account__num {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--color-primary-deep);
+  font-variant-numeric: tabular-nums;
+}
+.wide-amount {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 12px 26px;
+  border-radius: 14px;
+  background: var(--color-gold);
+  color: var(--color-dark);
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 900;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 30%);
+  animation: widePulse 2.6s ease-in-out infinite;
+}
+.wide-amount span {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.poster--wide__note {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: rgb(255 255 255 / 72%);
+}
+.poster--wide__names {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: rgb(255 255 255 / 90%);
+  text-transform: uppercase;
+}
+
+/* Right card */
+.wide-card {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fffdf8;
+  color: var(--color-primary-deep);
+  text-align: center;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 42%);
+}
+.wide-card__tab {
+  padding: 14px 26px;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.wide-featured {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 170px;
+  padding: 22px 24px;
+  background:
+    linear-gradient(180deg, rgb(22 10 44 / 72%) 0%, rgb(16 7 34 / 88%) 100%),
+    url("../assets/images/fund-speakers.jpg") center / cover no-repeat,
+    /* SWAPPABLE */ #140722;
+}
+.wide-featured--second {
+  border-top: 1px solid rgb(255 255 255 / 65%);
+  background:
+    linear-gradient(180deg, rgb(22 10 44 / 72%) 0%, rgb(16 7 34 / 88%) 100%),
+    url("../assets/images/fund-keyboard.avif") center / cover no-repeat,
+    /* SWAPPABLE */ #140722;
+}
+.wide-featured__ic-wrap {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--color-gold),
+    0 6px 16px rgb(0 0 0 / 45%);
+}
+.wide-featured__ic {
+  width: 26px;
+  height: 26px;
+  color: var(--color-primary-deep);
+}
+.wide-featured__copy {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+}
+.wide-featured__copy strong {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 80%);
+}
+.wide-featured__copy span {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: rgb(255 255 255 / 90%);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 75%);
+}
+
+@keyframes widePulse {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 22px rgb(0 0 0 / 30%),
+      0 0 0 0 rgb(251 191 36 / 50%);
+  }
+  50% {
+    box-shadow:
+      0 8px 22px rgb(0 0 0 / 30%),
+      0 0 28px 2px rgb(251 191 36 / 55%);
+  }
+}
+
+/* =========================================================
+   DOCUMENT-LOCAL EXPORT OVERRIDES (landscape 1600 x 900)
+   ========================================================= */
+.poster.poster--wide {
+  width: 1600px;
+  height: 900px;
+}
+@page {
+  size: 1600px 900px;
+  margin: 0;
+}
+@media (max-width: 1100px) {
+  .poster.poster--wide {
+    transform-origin: top left;
+    transform: scale(calc(100vw / 1600));
+    margin-bottom: calc(900px * (100vw / 1600 - 1));
+  }
+}
+@media print {
+  html,
+  body {
+    width: 1600px;
+    height: 900px;
+  }
+  .poster.poster--wide {
+    width: 1600px;
+    height: 900px;
+  }
+}
