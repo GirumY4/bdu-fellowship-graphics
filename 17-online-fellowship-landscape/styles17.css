@@ -1,0 +1,345 @@
+/* =========================================================
+   POSTER 17 — ONLINE FELLOWSHIP · LANDSCAPE (1600 x 900)
+   Telegram-forward landscape. Frame motif removed; Telegram badge
+   contained; username fully visible. Accent split: GOLD = scripture/
+   brand · TELEGRAM-BLUE = action. All rules scoped to .poster--tonline.
+   ========================================================= */
+
+.poster--tonline {
+  color: var(--color-white);
+  background: #050a14;
+}
+.poster--tonline::before {
+  background: none;
+  opacity: 0;
+}
+.poster--tonline::after {
+  content: none;
+} /* frame motif removed */
+
+/* ----- Photo + subtle broadcast rings + blue overlay ----- */
+.poster--tonline__photo {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: url("../assets/images/fellowship-students.jpg");
+  background-position: center 40%;
+  background-size: cover;
+}
+.poster--tonline__rings {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: repeating-radial-gradient(
+    circle at 50% 44%,
+    transparent 0 70px,
+    rgb(42 171 238 / 0.05) 70px 72px,
+    transparent 72px 140px
+  );
+}
+.poster--tonline__overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(8 18 38 / 82%) 0%,
+      rgb(8 18 38 / 58%) 40%,
+      rgb(8 14 32 / 88%) 100%
+    ),
+    radial-gradient(
+      100% 80% at 50% 44%,
+      rgb(42 171 238 / 26%) 0%,
+      transparent 62%
+    );
+}
+
+/* ----- Content ----- */
+.poster--tonline__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 48px 64px;
+}
+
+/* Top bar */
+.poster--tonline__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.poster--tonline .logo-container img {
+  width: 62px;
+  filter: brightness(0) invert(1) drop-shadow(0 0 2px rgb(42 171 238 / 60%));
+}
+.poster--tonline__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 26px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgb(42 171 238 / 55%);
+  background: rgb(42 171 238 / 14%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.poster--tonline__live-dot {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2aabee;
+  box-shadow: 0 0 0 0 rgb(42 171 238 / 60%);
+  animation: tonlinePulse 1.8s infinite;
+}
+@keyframes tonlinePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(42 171 238 / 60%);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgb(42 171 238 / 0%);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(42 171 238 / 0%);
+  }
+}
+
+/* ----- Two-column grid ----- */
+.poster--tonline__grid {
+  flex: 1;
+  display: flex;
+  gap: 64px;
+  align-items: stretch;
+  margin-top: 32px;
+}
+.poster--tonline__hero {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* push the message down, free the faces */
+  position: relative;
+  padding-bottom: 8px;
+}
+.poster--tonline__action {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* badges/join/Telegram anchor sit low */
+  align-items: stretch;
+  gap: 26px;
+}
+
+/* Hero */
+.poster--tonline__eyebrow {
+  position: static;
+  z-index: 4;
+  margin: 0 0 10px 6px;
+  font-family: var(--font-handwritten);
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--color-gold);
+  text-transform: none;
+  transform: rotate(-8deg);
+  text-shadow: 0 2px 10px rgb(0 0 0 / 50%);
+}
+.poster--tonline h1 {
+  margin: 26px 0 0;
+  font-family: var(--font-display);
+  font-size: 112px;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.82;
+  text-transform: uppercase;
+  text-shadow: 0 8px 26px rgb(0 0 0 / 50%);
+}
+.poster--tonline h1 span {
+  color: var(--color-gold);
+}
+.poster--tonline__amharic {
+  margin: 16px 0 0;
+  font-family: var(--font-amharic);
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: 0 4px 18px rgb(0 0 0 / 60%);
+}
+.poster--tonline__intro {
+  margin: 16px 0 0;
+  max-width: 560px;
+  font-family: var(--font-amharic-date);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 94%);
+  text-wrap: balance;
+}
+.poster--tonline__intro span:not(.highlight-gold):not(.verse-reference) {
+  font-style: italic;
+  color: rgb(255 255 255 / 88%);
+}
+.poster--tonline__intro .highlight-gold {
+  display: inline-block;
+  color: var(--color-gold);
+  font-size: 28px;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgb(251 191 36 / 40%);
+}
+.poster--tonline__intro .verse-reference {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-amharic);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-gold);
+}
+
+/* Right column */
+.poster--tonline__badges {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.poster--tonline .meta-badge {
+  border-color: rgb(42 171 238 / 45%);
+  background: rgb(8 18 38 / 55%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    0 10px 30px rgb(0 0 0 / 25%),
+    0 0 18px rgb(42 171 238 / 18%);
+}
+.poster--tonline .meta-badge--amharic .amharic-text {
+  font-family: var(--font-amharic-date);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* Join card */
+.poster--tonline__join {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgb(42 171 238 / 28%);
+  background: rgb(8 18 38 / 55%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 30%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.poster--tonline__join .section-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--color-gold);
+}
+.poster--tonline .qr-block--glass {
+  align-self: center;
+  border: 1.5px solid rgb(42 171 238 / 50%);
+  background: rgb(8 18 38 / 50%);
+  box-shadow:
+    0 18px 44px rgb(0 0 0 / 30%),
+    0 0 24px rgb(42 171 238 / 22%);
+}
+.poster--tonline .qr-block__copy strong {
+  color: #2aabee;
+  font-size: 24px;
+  font-weight: 900;
+}
+.poster--tonline .qr-block__copy span {
+  color: rgb(255 255 255 / 85%);
+  font-size: 16px;
+}
+
+/* Telegram anchor: contained logo + visible username */
+.poster--tonline__tg {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.tg-badge {
+  width: 170px;
+  height: 170px;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 14px 34px rgb(34 158 217 / 45%));
+}
+.poster--tonline__tg-copy {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+.poster--tonline__handle {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-white);
+  text-shadow: 0 2px 10px rgb(0 0 0 / 50%);
+}
+.poster--tonline__tg-brand {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: #2aabee;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   DOCUMENT-LOCAL EXPORT OVERRIDES (landscape 1600 x 900)
+   ========================================================= */
+.poster.poster--tonline {
+  width: 1600px;
+  height: 900px;
+}
+@page {
+  size: 1600px 900px;
+  margin: 0;
+}
+@media (max-width: 1100px) {
+  .poster.poster--tonline {
+    transform-origin: top left;
+    transform: scale(calc(100vw / 1600));
+    margin-bottom: calc(900px * (100vw / 1600 - 1));
+  }
+}
+@media print {
+  html,
+  body {
+    width: 1600px;
+    height: 900px;
+  }
+  .poster.poster--tonline {
+    width: 1600px;
+    height: 900px;
+  }
+}
+.poster--tonline__overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(8 18 38 / 55%) 0%,
+      /* header stays legible   */ rgb(8 18 38 / 26%) 34%,
+      /* faces band stays bright */ rgb(8 14 32 / 55%) 60%,
+      rgb(8 14 32 / 90%) 100% /* lowered content sits on dark */
+    ),
+    radial-gradient(
+      100% 80% at 50% 44%,
+      rgb(42 171 238 / 22%) 0%,
+      transparent 62%
+    );
+}

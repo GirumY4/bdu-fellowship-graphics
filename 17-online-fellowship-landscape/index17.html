@@ -9,7 +9,7 @@
     />
     <title>BDU Fellowship — Online Fellowship (Landscape)</title>
     <link rel="stylesheet" href="../assets/theme.css?v=20260723-b" />
-    <link rel="stylesheet" href="./styles17.css?v=20260806-a" />
+    <link rel="stylesheet" href="./styles17.css?v=20260806-b" />
   </head>
   <body>
     <main
@@ -35,9 +35,8 @@
           </p>
         </header>
 
-        <!-- Two-column grid: message left, action right -->
         <div class="poster--tonline__grid">
-          <!-- LEFT: hero + verse -->
+          <!-- LEFT: message + verse -->
           <section
             class="poster--tonline__hero"
             aria-labelledby="tonline-title"
@@ -45,19 +44,14 @@
             <p class="poster--tonline__eyebrow handwritten">as always...</p>
             <h1 id="tonline-title">ONLINE<br /><span>FELLOWSHIP</span></h1>
             <p class="poster--tonline__amharic amharic">በእውነተኛ ፍቅር፥ በህብረት</p>
-            <p class="poster--tonline__intro amharic">
-              ወንድሞች በኅብረት ቢቀመጡ፥ እነሆ፥ <span>መልካም ነው፥</span> እነሆም፥
-              <span class="highlight-gold"> ያማረ</span> ነው።
-              <span class="verse-reference">መዝ 131:1</span>
-            </p>
           </section>
 
-          <!-- RIGHT: badges + join card + footer -->
+          <!-- RIGHT: badges + join card + Telegram anchor -->
           <section class="poster--tonline__action" aria-label="Meeting details">
             <div class="poster--tonline__badges">
               <div class="meta-badge meta-badge--amharic">
                 <img src="../assets/icons/material-symbols/event.svg" alt="" />
-                <span class="amharic-text">ቅዳሜ፥ ነሐሴ 2</span>
+                <span class="amharic-text">ቅዳሜ፥ ነሐሴ 23</span>
               </div>
               <div class="meta-badge meta-badge--amharic">
                 <img
@@ -84,13 +78,27 @@
               </div>
             </div>
 
-            <footer class="poster--tonline__footer">
-              <span><strong>BDU FELLOWSHIP</strong></span>
-              <span class="poster--tonline__social">
-                <img src="../assets/icons/telegram.svg" alt="" />
-                <strong>@bdu_fellowship</strong>
-              </span>
-            </footer>
+            <!-- Telegram anchor: contained logo + visible username -->
+            <div class="poster--tonline__tg">
+              <svg class="tg-badge" viewBox="0 0 96 96" aria-hidden="true">
+                <defs>
+                  <linearGradient id="tgGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#37bbfe" />
+                    <stop offset="1" stop-color="#229ed9" />
+                  </linearGradient>
+                </defs>
+                <circle cx="48" cy="48" r="48" fill="url(#tgGrad)" />
+                <g transform="translate(24 24) scale(2)">
+                  <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" fill="#fff" />
+                </g>
+              </svg>
+              <div class="poster--tonline__tg-copy">
+                <span class="poster--tonline__handle">@bdu_fellowship</span>
+                <span class="poster--tonline__tg-brand"
+                  >BDU Christian Students Fellowship</span
+                >
+              </div>
+            </div>
           </section>
         </div>
       </div>
