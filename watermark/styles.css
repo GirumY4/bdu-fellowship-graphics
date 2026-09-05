@@ -1,0 +1,320 @@
+/* =========================================================
+   BDU FELLOWSHIP — PHOTOGRAPHIC WATERMARK SYSTEM
+   Independent from the poster system. Reuses theme.css tokens.
+   The photograph is the canvas; the watermark is subordinate.
+   ========================================================= */
+
+/* Root sizes to the photo; container-query context so the watermark
+   scales with photo width (540px thumbnails → 4000px+ exports).      */
+.photo-watermark {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.2;
+  container-type: inline-size;
+  container-name: photo;
+  isolation: isolate;
+
+  /* Direct cqw clamps (all terms are lengths => valid).
+     Baseline ≈ 1080px wide photo.                                */
+  --wm-logo: clamp(28px, 3.5cqw, 72px);
+  --wm-brand: clamp(9px, 0.95cqw, 15px);
+  --wm-title: clamp(18px, 2.4cqw, 46px);
+  --wm-title-am: clamp(13px, 1.6cqw, 28px);
+  --wm-meta: clamp(10px, 1.1cqw, 18px);
+  --wm-credit: clamp(9px, 0.95cqw, 15px);
+  --wm-rule-w: clamp(32px, 4cqw, 72px);
+  --wm-rule-h: clamp(1px, 0.14cqw, 2px);
+  --wm-pad: clamp(18px, 3.3cqw, 64px);
+  --wm-gap: clamp(4px, 0.65cqw, 12px);
+  --wm-logo-gap: clamp(8px, 1.1cqw, 18px);
+}
+
+/* Photo keeps its own aspect ratio; never cropped */
+.photo-watermark__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Light bottom readability scrim only */
+.photo-watermark__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 55%) 0%,
+    rgb(0 0 0 / 32%) 18%,
+    rgb(0 0 0 / 10%) 34%,
+    transparent 55%
+  );
+}
+
+/* Identity block, positioned by modifier on the root */
+.wm-identity {
+  position: absolute;
+  color: #fff;
+  max-width: 78%;
+  z-index: 1;
+}
+
+.wm--bottom-left .wm-identity {
+  bottom: var(--wm-pad);
+  left: var(--wm-pad);
+  text-align: left;
+}
+.wm--bottom-right .wm-identity {
+  bottom: var(--wm-pad);
+  right: var(--wm-pad);
+  text-align: right;
+}
+.wm--bottom-center .wm-identity {
+  bottom: var(--wm-pad);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.wm--top-left .wm-identity {
+  top: var(--wm-pad);
+  left: var(--wm-pad);
+  text-align: left;
+}
+.wm--top-right .wm-identity {
+  top: var(--wm-pad);
+  right: var(--wm-pad);
+  text-align: right;
+}
+
+/* Typography (existing tokens) */
+.wm-logo {
+  display: block;
+  width: var(--wm-logo);
+  height: auto;
+  margin-bottom: var(--wm-logo-gap);
+  filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgb(0 0 0 / 60%));
+}
+.wm-brand {
+  margin: 0 0 var(--wm-gap);
+  font-family: var(--font-display);
+  font-size: var(--wm-brand);
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
+}
+.wm-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--wm-title);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 2px 6px rgb(0 0 0 / 60%);
+}
+.wm-title-am {
+  margin: calc(var(--wm-gap) * 0.6) 0 0;
+  font-family: var(--font-amharic);
+  font-size: var(--wm-title-am);
+  font-weight: 700;
+  line-height: 1.15;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 60%);
+}
+.wm-rule {
+  display: block;
+  width: var(--wm-rule-w);
+  height: var(--wm-rule-h);
+  margin: calc(var(--wm-gap) * 1.3) 0;
+  background: var(--color-gold);
+  border-radius: 1px;
+  box-shadow: 0 0 6px rgb(251 191 36 / 35%);
+}
+.wm-meta {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--wm-meta);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 60%);
+}
+.wm-credit {
+  margin: calc(var(--wm-gap) * 0.8) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--wm-credit);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.62);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 55%);
+}
+.wm--bottom-right .wm-rule,
+.wm--top-right .wm-rule {
+  margin-left: auto;
+}
+.wm--bottom-center .wm-rule {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =========================================================
+   PRINT / EXPORT — counter the poster system's print rules so
+   THIS photo document prints/exports correctly.
+   ========================================================= */
+@page {
+  size: auto;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+  body {
+    display: block !important;
+  }
+  body.wm-demo {
+    padding: 0;
+    background: #fff;
+  }
+  /* Force a full-width BLOCK so the photo renders and cqw resolves to page width */
+  body > .photo-watermark {
+    display: block !important;
+    width: 100%;
+  }
+  .photo-watermark {
+    display: block;
+    width: 100%;
+    max-width: none;
+  }
+  .photo-watermark__img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Demo showcase body (not a centered poster) */
+body.wm-demo {
+  display: block;
+  margin: 0;
+  padding: 32px;
+  background: #0b0b10;
+  min-height: auto;
+  place-items: initial;
+}
+body.wm-demo .photo-watermark {
+  display: block;
+  max-width: 100%;
+}
+
+/* ===== v2 refinement: tighter editorial lockup + Amharic meta ===== */
+.wm-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--wm-gap) * 1.6);
+  margin: 0 0 calc(var(--wm-gap) * 1.4);
+}
+.wm-head .wm-logo {
+  margin-bottom: 0;
+}
+.wm-head .wm-brand {
+  margin: 0;
+  letter-spacing: 0.2em;
+}
+
+/* Larger title for presence */
+.photo-watermark {
+  --wm-title: clamp(20px, 2.8cqw, 52px);
+}
+
+/* Amharic date/location uses the Amharic face (Inter lacks Ethiopic) */
+.wm-meta.amharic {
+  font-family: var(--font-amharic-date);
+  letter-spacing: 0.01em;
+}
+
+/* Tighter rhythm */
+.wm-title-am {
+  margin-top: calc(var(--wm-gap) * 0.5);
+}
+.wm-rule {
+  margin: calc(var(--wm-gap) * 1.1) 0;
+}
+/* ===== v3 FINAL: bolder, high-legibility watermark text ===== */
+.photo-watermark {
+  --wm-logo: clamp(30px, 3.8cqw, 76px);
+  --wm-brand: clamp(10px, 1.05cqw, 16px);
+  --wm-title: clamp(22px, 3cqw, 56px);
+  --wm-title-am: clamp(14px, 1.8cqw, 30px);
+  --wm-meta: clamp(11px, 1.25cqw, 20px);
+  --wm-credit: clamp(10px, 1.05cqw, 17px);
+  --wm-rule-h: clamp(2px, 0.2cqw, 3px);
+}
+
+/* Brand line — solid white, heavier */
+.wm-brand {
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 80%);
+}
+
+/* Title — maximum weight + stronger shadow */
+.wm-title {
+  font-weight: 900;
+  color: #fff;
+  text-shadow:
+    0 2px 8px rgb(0 0 0 / 75%),
+    0 0 2px rgb(0 0 0 / 60%);
+}
+
+/* Amharic title — bolder, solid white */
+.wm-title-am {
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 5px rgb(0 0 0 / 75%);
+}
+
+/* Meta (date · location) — bold, solid white */
+.wm-meta {
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 80%);
+}
+.wm-meta.amharic {
+  font-weight: 700;
+}
+
+/* Credit — lifted from 62% to 85% so it's clearly readable */
+.wm-credit {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
+}
+
+/* Logo — crisper drop shadow so the mark reads on any background */
+.wm-logo {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 4px rgb(0 0 0 / 75%));
+}
+
+/* Slightly deeper bottom scrim so bold type stays legible on bright photos */
+.photo-watermark__overlay {
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 62%) 0%,
+    rgb(0 0 0 / 40%) 20%,
+    rgb(0 0 0 / 14%) 38%,
+    transparent 58%
+  );
+}
