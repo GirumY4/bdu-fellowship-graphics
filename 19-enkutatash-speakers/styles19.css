@@ -1,0 +1,283 @@
+/* =========================================================
+   POSTER 19 — ENKUTATASH SPEAKERS
+   New-Year golden field + Adey Ababa flora (from 18), but the
+   speakers are TRANSPARENT cut-outs standing on a ground line,
+   slightly overlapping — no circular enclosures. Amharic-led type.
+   ========================================================= */
+
+.poster--enks {
+  color: var(--color-primary-deep);
+  background:
+    radial-gradient(
+      60% 40% at 50% 26%,
+      rgb(255 251 235 / 55%) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      85% 60% at 50% 108%,
+      rgb(180 83 9 / 38%) 0%,
+      transparent 72%
+    ),
+    linear-gradient(180deg, #fcd34d 0%, #fbbf24 46%, #f59e0b 100%);
+}
+.poster--enks::before {
+  background: none;
+  opacity: 0;
+}
+.poster--enks::after {
+  border-color: rgb(35 16 87 / 28%);
+}
+
+.poster--enks__flora {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 16px rgb(120 53 15 / 25%));
+}
+.poster--enks__vignette {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 92% at 50% 45%,
+    transparent 60%,
+    rgb(120 53 15 / 18%) 100%
+  );
+}
+
+.poster--enks__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-7) var(--content-inset) var(--space-6);
+}
+
+/* Identity */
+.poster--enks__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.poster--enks .logo-container img {
+  width: 62px;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgb(35 16 87 / 55%));
+}
+.poster--enks__org {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgb(35 16 87 / 85%);
+}
+
+/* Hero */
+.poster--enks__hero {
+  margin-top: var(--space-5);
+}
+.poster--enks__eyebrow {
+  margin: 0;
+  font-family: var(--font-amharic-date);
+  font-size: 30px;
+  font-weight: 700;
+  color: rgb(35 16 87 / 85%);
+}
+.poster--enks__title {
+  margin: 6px 0 0;
+  font-family: var(--font-amharic);
+  font-size: 150px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+  color: var(--color-primary-deep);
+  text-shadow:
+    0 2px 0 rgb(255 251 235 / 40%),
+    0 12px 32px rgb(120 53 15 / 28%);
+}
+.poster--enks__tag {
+  margin: 12px 0 0;
+  font-family: var(--font-amharic-date);
+  font-size: 28px;
+  font-weight: 700;
+  color: rgb(35 16 87 / 80%);
+}
+
+/* ----- Stage: transparent cut-outs, overlapping sideways ----- */
+.poster--enks__stage {
+  position: relative;
+  margin-top: var(--space-5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+}
+/* shared ground line the three stand on */
+.poster--enks__stage::after {
+  content: "";
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 0;
+  height: 2px;
+  background: rgb(35 16 87 / 35%);
+}
+.spk {
+  position: relative;
+  margin: 0;
+}
+.spk--prayer {
+  z-index: 1;
+}
+.spk--word {
+  z-index: 3;
+  margin-left: -7%;
+} /* centre figure in front */
+.spk--worship {
+  z-index: 2;
+  margin-left: -7%;
+} /* raised arm reaches open right */
+.spk img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 520px;
+  width: auto; /* transparent PNG, uncropped */
+}
+/* soft contact shadow grounds each cut-out */
+.spk::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 14%;
+  right: 14%;
+  bottom: -4px;
+  height: 22px;
+  background: radial-gradient(
+    closest-side,
+    rgb(35 16 87 / 0.3),
+    transparent 70%
+  );
+}
+
+/* ----- Cast: name + role pinned under each figure ----- */
+.poster--enks__cast {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 18px;
+}
+.cast {
+  flex: 1;
+  max-width: 33.33%;
+  text-align: center;
+}
+.cast-tick {
+  display: block;
+  width: 1.5px;
+  height: 26px;
+  margin: 0 auto 8px;
+  background: rgb(35 16 87 / 45%);
+  border-radius: 1px;
+}
+.cast-name {
+  margin: 0;
+  font-family: var(--font-amharic);
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-primary-deep);
+}
+.cast-role {
+  margin: 4px 0 0;
+  font-family: var(--font-amharic-date);
+  font-size: 26px;
+  font-weight: 700;
+  color: rgb(35 16 87 / 80%);
+}
+.cast-en {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(35 16 87 / 60%);
+}
+
+/* Info + handle */
+.poster--enks__info {
+  margin: var(--space-5) 0 0;
+  font-size: 0;
+}
+.poster--enks__info .info-am {
+  font-family: var(--font-amharic-date);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-primary-deep);
+}
+.poster--enks__footer {
+  margin-top: auto;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgb(35 16 87 / 70%);
+}
+
+/* ===== v2: de-elongate + normalize scale + soft grounding ===== */
+
+/* Dissolve the hard bottom cut so cut-outs rise out of the golden field
+   instead of reading as elongated columns chopped at a line. */
+.spk img {
+  height: var(--h, 520px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 99%);
+}
+
+/* ===== v3: crop the worship cut-out to a bust so all three heads match
+   in size AND sit on one line; middle person stays on top (z10). ===== */
+.spk--prayer {
+  --h: 428px;
+  z-index: 0;
+  margin-left: 0;
+} /* left bust   */
+.spk--worship {
+  --h: 450px; /* 580  */
+  z-index: 100;
+  margin-left: -15%;
+} /* middle, back */
+.spk--word {
+  --h: 430px; /* 360  */
+  z-index: 3;
+  margin-left: -13%;
+} /* right, front */
+
+/* The fade replaces hard grounding: drop the straight line + contact shadow */
+.poster--enks__stage::after {
+  content: none;
+}
+.spk::after {
+  content: none;
+}
+
+/* Reclaim vertical space for the taller middle figure */
+.poster--enks__title {
+  font-size: 135px;
+}
+.cast-name {
+  font-size: 40px;
+}
+.poster--enks__info .info-am {
+  font-size: 26px;
+}

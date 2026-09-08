@@ -1,77 +1,196 @@
 /* =========================================================
-   VLM PROFILE — NEW YEAR OVERLAY
-   The image drives the canvas; output = the image's own size.
-   All decoration sits inside the dark disc so the circular
-   profile crop keeps everything important.
+   BDU FELLOWSHIP — ETHIOPIAN NEW YEAR PROFILE
+   ---------------------------------------------------------
+   Purpose:
+   Seasonal visual identity for the Telegram profile image.
+
+   Design principle:
+   - No additional text
+   - Preserve original VLM profile artwork
+   - 1:1 composition
+   - Adey Ababa botanical framing
+   - Subtle, premium seasonal treatment
+   ========================================================= */
+
+/* =========================================================
+   PREVIEW STAGE
+   ========================================================= */
+
+body.pny-demo {
+  display: block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 100vh !important;
+
+  margin: 0 !important;
+  padding: 32px !important;
+
+  overflow: auto !important;
+
+  background:
+    radial-gradient(circle at 50% 18%, rgb(251 191 36 / 8%), transparent 34%),
+    #11131a !important;
+}
+
+/* =========================================================
+   PROFILE CANVAS
    ========================================================= */
 
 .profile-newyear {
   position: relative;
-  display: inline-block;
-  max-width: 100%;
-  line-height: 1.2;
-  container-type: inline-size;
+
+  width: min(92vw, 1248px);
+  aspect-ratio: 1 / 1;
+
+  margin: 0 auto;
+
+  overflow: hidden;
+
+  background: #111827;
+
   isolation: isolate;
+
+  line-height: 0;
+
+  border-radius: 0;
 }
+
+/* =========================================================
+   ORIGINAL VLM IMAGE
+   ========================================================= */
+
 .profile-newyear__img {
+  position: absolute;
+  inset: 0;
+
   display: block;
+
   width: 100%;
-  height: auto;
+  height: 100%;
+
+  max-width: none;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =========================================================
+   SEASONAL OVERLAY
+   ========================================================= */
+
+.profile-newyear__layer {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
 }
 
 .profile-newyear__art {
   position: absolute;
   inset: 0;
+
+  display: block;
+
   width: 100%;
   height: 100%;
+
+  overflow: visible;
+
   pointer-events: none;
-  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 35%));
+
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 14%));
+
+  shape-rendering: geometricPrecision;
 }
 
-/* Greeting scales with the image (cqw) — never fixed px */
-.profile-newyear__greet {
+/* =========================================================
+   OPTIONAL OUTER FRAME
+   ---------------------------------------------------------
+   Disabled visually by default.
+   Useful if the profile is later used on platforms that
+   display a square rather than a circular avatar.
+   ========================================================= */
+
+.profile-newyear::after {
   position: absolute;
-  top: 12.5%;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  white-space: nowrap;
-  font-family: var(--font-amharic-date);
-  font-weight: 700;
-  font-size: clamp(11px, 4.2cqw, 60px);
-  letter-spacing: 0.05em;
-  color: #fbbf24;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 75%);
+  inset: 1.8%;
+
+  z-index: 4;
+
+  pointer-events: none;
+
+  content: "";
+
+  border: 1px solid rgb(255 255 255 / 10%);
+
+  border-radius: 50%;
 }
 
-/* Demo body */
-body.pny-demo {
-  display: block;
-  margin: 0;
-  padding: 32px;
-  background: #0b0b10;
+/* =========================================================
+   RESPONSIVE PREVIEW
+   ========================================================= */
+
+@media (max-width: 700px) {
+  body.pny-demo {
+    padding: 16px !important;
+  }
+
+  .profile-newyear {
+    width: 100%;
+  }
 }
 
-/* Print/export guard (photo system, not poster print) */
+/* =========================================================
+   PRINT / PDF EXPORT
+   ---------------------------------------------------------
+   The image retains its square ratio.
+   No poster-style 1080 × 1350 rules are used here.
+   ========================================================= */
+
 @page {
   size: auto;
   margin: 0;
 }
+
 @media print {
   html,
   body {
-    width: 100% !important;
+    width: auto !important;
     height: auto !important;
+
+    min-height: 0 !important;
+
     margin: 0 !important;
     padding: 0 !important;
-    background: #fff !important;
+
     overflow: visible !important;
-  }
-  body {
+
     display: block !important;
+
+    background: #ffffff !important;
+
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
+
   body > .profile-newyear {
     display: block !important;
-    width: 100%;
+
+    width: auto !important;
+    height: auto !important;
+
+    margin: 0 !important;
+
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .profile-newyear {
+    aspect-ratio: 1 / 1;
   }
 }
