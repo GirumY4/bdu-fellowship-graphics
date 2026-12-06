@@ -1,4 +1,4 @@
-# BDU Fellowship Graphics (`bdu-fellowship-graphics`)
+# BDU Christian Students Fellowship Graphics (`bdu-fellowship-graphics`)
 
 A curated collection of premium, print-ready, and social-media-optimized graphic posters for the **Bahir Dar University Christian Fellowship**. 
 
